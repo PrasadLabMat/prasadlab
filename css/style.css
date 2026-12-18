@@ -806,6 +806,12 @@ img.avatar {
   font-size: 0.85rem;
 }
 
+.site-footer .analytics-note {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
 /* Mobile */
 @media (max-width: 720px) {
   .nav-toggle { display: flex; }
