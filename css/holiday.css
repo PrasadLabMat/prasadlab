@@ -1,0 +1,78 @@
+/*
+ * HOLIDAY THEME (temporary), 2026-27 season
+ * ------------------------------------------------------------------
+ * Everything here applies only when js/holiday.js has added the class
+ * "holiday" to <html>. That script switches itself off on Feb 1, 2027.
+ *
+ * TO REMOVE: delete the two "HOLIDAY THEME" lines in index.html (the
+ * <link> for this file and the <script> for js/holiday.js). You can
+ * also delete css/holiday.css and js/holiday.js.
+ */
+
+/* Greeting strip under the pinned top bar */
+html.holiday .holiday-banner {
+  background: linear-gradient(90deg, #8c1c2c, #1f6f4a);
+  color: #fff;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 9px 16px;
+}
+
+/* String of twinkling lights along the bottom edge of the pinned top bar */
+html.holiday .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 7px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 3.5px, #ff4d5e 0 3px, transparent 3.6px) 0 0 / 48px 7px repeat-x,
+    radial-gradient(circle at 26px 3.5px, #ffd166 0 3px, transparent 3.6px) 0 0 / 48px 7px repeat-x,
+    radial-gradient(circle at 42px 3.5px, #38d39f 0 3px, transparent 3.6px) 0 0 / 48px 7px repeat-x;
+  animation: holiday-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes holiday-twinkle {
+  from { opacity: 0.65; filter: brightness(0.9); }
+  to   { opacity: 1;    filter: brightness(1.25); }
+}
+
+/* Gentle snowfall (flakes are added by js/holiday.js) */
+html.holiday .holiday-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 90; /* above the page, below the pinned top bar (100) */
+}
+
+html.holiday .holiday-flake {
+  position: absolute;
+  top: -8vh;
+  color: #bfe3f7;
+  text-shadow: 0 0 3px rgba(80, 140, 190, 0.55); /* keeps flakes visible on white */
+  user-select: none;
+  will-change: transform;
+  animation: holiday-fall linear infinite;
+}
+
+@keyframes holiday-fall {
+  from { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+  to   { transform: translate3d(var(--drift, 30px), 108vh, 0) rotate(360deg); }
+}
+
+/* Respect visitors who prefer less motion; keep print clean */
+@media (prefers-reduced-motion: reduce) {
+  html.holiday .holiday-snow { display: none; }
+  html.holiday .site-header::after { animation: none; }
+}
+
+@media print {
+  html.holiday .holiday-snow,
+  html.holiday .holiday-banner,
+  html.holiday .site-header::after { display: none; }
+}
