@@ -25,7 +25,7 @@
  */
 (function () {
   // 1) PASTE YOUR GA4 MEASUREMENT ID HERE, e.g. 'G-ABC123DEF4'
-  var GA_MEASUREMENT_ID = '';
+  var GA_MEASUREMENT_ID = 'G-5JK3PQ58SG';
 
   // Not set (or not a valid ID): stay completely switched off.
   if (!/^G-[A-Z0-9]{6,}$/i.test(GA_MEASUREMENT_ID)) return;
