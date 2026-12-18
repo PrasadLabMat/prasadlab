@@ -9,15 +9,25 @@
  * also delete css/holiday.css and js/holiday.js.
  */
 
-/* Greeting strip under the pinned top bar */
+/* Greeting strip: lives inside the pinned top bar, so it stays on screen */
 html.holiday .holiday-banner {
   background: linear-gradient(90deg, #8c1c2c, #1f6f4a);
   color: #fff;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  padding: 9px 16px;
+  line-height: 1.5;
+  padding: 7px 16px;
+}
+
+/* The pinned bar is taller now, so keep section headings clear of it
+   when someone jumps to a section from the menu */
+html.holiday { scroll-padding-top: 40px; }
+
+/* Phones: shorten the greeting so the pinned bar stays one slim line */
+@media (max-width: 720px) {
+  html.holiday .holiday-banner__more { display: none; }
 }
 
 /* String of twinkling lights along the bottom edge of the pinned top bar */
@@ -35,6 +45,9 @@ html.holiday .site-header::after {
     radial-gradient(circle at 42px 3.5px, #38d39f 0 3px, transparent 3.6px) 0 0 / 48px 7px repeat-x;
   animation: holiday-twinkle 2.4s ease-in-out infinite alternate;
 }
+
+/* On phones the opened menu must sit above the lights, not under them */
+html.holiday .site-nav { z-index: 2; }
 
 @keyframes holiday-twinkle {
   from { opacity: 0.65; filter: brightness(0.9); }
